@@ -1,0 +1,190 @@
+<div class="become-tutor-page">
+    
+    <!-- Header Banner -->
+    <div class="tutor-hero">
+        <div class="tutor-hero-content">
+            <h1 class="tutor-hero-title">Become a Tutor</h1>
+            <p class="tutor-hero-subtitle">Share your knowledge and help fellow students succeed</p>
+        </div>
+    </div>
+
+    <main class="tutor-main">
+        <div class="tutor-container">
+
+            <!-- Requirements Card -->
+            <section class="requirements-card">
+                <h2 class="requirements-title">📋 Requirements</h2>
+                <ul class="requirements-list">
+                    <li>Minimum GPA of <strong>3.0</strong></li>
+                    <li>Must be a currently enrolled SFSU student</li>
+                    <li>Select at least <strong>one subject</strong> you can tutor</li>
+                    <li>Provide a brief description of your experience</li>
+                </ul>
+                <div class="requirements-note">
+                    <span class="note-icon">ℹ️</span>
+                    <span>Your application will be reviewed by an admin. You'll receive an email once approved.</span>
+                </div>
+            </section>
+
+            <!-- Application Form -->
+            <section class="application-card">
+                <h2 class="application-title">Application Form</h2>
+                
+                <form id="tutorApplicationForm" class="application-form">
+                    
+                    <!-- Row 1: GPA and Email -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gpa" class="form-label">Your GPA <span class="required">*</span></label>
+                           <input 
+                            type="text" 
+                            id="gpa" 
+                            name="gpa" 
+                            class="form-input form-input--small"
+                            placeholder="e.g. 3.72"
+                            maxlength="4"
+                            required
+                            />
+                            <span class="form-hint">Minimum 3.0 required</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">SFSU Email <span class="required">*</span></label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input"
+                                placeholder="yourname@sfsu.edu"
+                                required
+                            />
+                            <span class="form-hint">Must be a valid @sfsu.edu email</span>
+                        </div>
+                    </div>
+
+                    <!-- Subjects - Full Width -->
+                    <div class="form-group form-group--full">
+                        <label class="form-label">Subjects You Can Tutor <span class="required">*</span></label>
+                        <p class="form-hint" style="margin-bottom: 14px; margin-top: 0;">Select all that apply</p>
+                        
+                        <div class="subjects-grid">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Computer Science" />
+                                <span class="checkbox-label">Computer Science</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Mathematics" />
+                                <span class="checkbox-label">Mathematics</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Physics" />
+                                <span class="checkbox-label">Physics</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Chemistry" />
+                                <span class="checkbox-label">Chemistry</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Biology" />
+                                <span class="checkbox-label">Biology</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Engineering" />
+                                <span class="checkbox-label">Engineering</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Business" />
+                                <span class="checkbox-label">Business</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Accounting" />
+                                <span class="checkbox-label">Accounting</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Marketing" />
+                                <span class="checkbox-label">Marketing</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Science" />
+                                <span class="checkbox-label">Science</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Arts" />
+                                <span class="checkbox-label">Arts</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="subjects" value="Other" />
+                                <span class="checkbox-label">Other</span>
+                            </label>
+                        </div>
+                        <div id="otherSubjectContainer" class="other-subject-input" style="display: none; margin-top: 12px;">
+                        <input 
+                            type="text" 
+                            id="otherSubject" 
+                            name="otherSubject" 
+                            class="form-input"
+                            placeholder="Please specify the subject..."
+                        />
+                    </div>
+                    </div>
+                        
+                    <!-- Row 2: Two Textareas Side by Side -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience" class="form-label">Your Experience & Qualifications <span class="required">*</span></label>
+                            <textarea 
+                                id="experience" 
+                                name="experience" 
+                                class="form-textarea"
+                                placeholder="Describe any relevant coursework, grades in these subjects, tutoring experience, teaching experience, etc."
+                                rows="5"
+                                required
+                            ></textarea>
+                            <span class="form-hint">Minimum 50 characters</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whyTutor" class="form-label">Why Do You Want to Become a Tutor? <span class="required">*</span></label>
+                            <textarea 
+                                id="whyTutor" 
+                                name="whyTutor" 
+                                class="form-textarea"
+                                placeholder="Tell us why you're interested in tutoring and how you plan to help students..."
+                                rows="5"
+                                required
+                            ></textarea>
+                            <span class="form-hint">Minimum 50 characters</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <span class="form-actions-hint">All fields marked with <span class="required">*</span> are required</span>
+                        <button type="submit" id="submitBtn" class="submit-btn">
+                            Submit Application
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Success Message (Hidden by default) -->
+            <section id="successMessage" class="success-card" style="display: none;">
+                <div class="success-icon">✅</div>
+                <h2 class="success-title">Application Submitted!</h2>
+                <p class="success-text">
+                    Thank you for applying to become a tutor. Your application is now under review.
+                </p>
+                <p class="success-text">
+                    You'll receive an email notification once an admin has reviewed your application.
+                </p>
+                <a href="/" class="back-home-btn">Back to Home</a>
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+<link rel="stylesheet" href="/become-tutor.css">
+<script src="/become-tutor.js"></script>

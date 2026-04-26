@@ -1,0 +1,168 @@
+{{!-- Ask Question Page --}}
+
+<!-- Hero Section -->
+<section class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gray-600 mb-6">
+            Ask a Question
+        </h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Get help from tutors and peers. Be specific and provide context for the best answers.
+        </p>
+    </div>
+</section>
+
+<!-- Question Form Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <form id="question-form" class="space-y-6">
+            <!-- Subject Selection -->
+            <div>
+                <label class="block text-lg font-semibold text-gray-900 mb-2">
+                    Subject <span class="text-red-500">*</span>
+                </label>
+                <select id="subject" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                    <option value="">Select a subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
+                </select>
+            </div>
+
+            <!-- Class/Course -->
+            <div>
+                <label class="block text-lg font-semibold text-gray-900 mb-2">
+                    Class/Course <span class="text-red-500">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="class" 
+                    required
+                    placeholder="e.g., MATH 226, CSC 413, CHEM 115"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600"
+                />
+                <p class="text-sm text-gray-500 mt-1">Enter the course code or name</p>
+            </div>
+
+            <!-- Question Title -->
+            <div>
+                <label class="block text-lg font-semibold text-gray-900 mb-2">
+                    Question Title <span class="text-red-500">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="title" 
+                    required
+                    placeholder="Be specific and clear"
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600"
+                />
+                <p class="text-sm text-gray-500 mt-1">Example: "How do I solve differential equations?"</p>
+            </div>
+
+            <!-- Question Description -->
+            <div>
+                <label class="block text-lg font-semibold text-gray-900 mb-2">
+                    Description <span class="text-red-500">*</span>
+                </label>
+                <textarea 
+                    id="description" 
+                    required
+                    rows="6"
+                    placeholder="Provide more details about your question. Include what you've tried and where you're stuck."
+                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600"
+                ></textarea>
+                <p class="text-sm text-gray-500 mt-1">The more context you provide, the better answers you'll get</p>
+            </div>
+
+            <!-- Tips Box -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h3 class="font-semibold text-blue-900 mb-3 flex items-center">
+                    <i class="fas fa-lightbulb mr-2"></i>Tips for great questions
+                </h3>
+                <ul class="text-sm text-blue-800 space-y-2">
+                    <li><i class="fas fa-check mr-2"></i>Be specific and clear in your title</li>
+                    <li><i class="fas fa-check mr-2"></i>Explain what you've already tried</li>
+                    <li><i class="fas fa-check mr-2"></i>Include relevant course information</li>
+                    <li><i class="fas fa-check mr-2"></i>Use proper grammar and formatting</li>
+                </ul>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 pt-4">
+                <button 
+                    type="submit"
+                    class="flex-1 bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition-all"
+                >
+                    <i class="fas fa-paper-plane mr-2"></i>Post Question
+                </button>
+                <a 
+                    href="/qa-board"
+                    class="px-8 py-4 border-2 border-gray-300 rounded-lg font-semibold text-lg hover:border-indigo-600 transition-all text-center"
+                >
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+        <!-- Success Message (hidden by default) -->
+        <div id="success-message" class="hidden mt-8 bg-green-50 border border-green-200 rounded-lg p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+                <div>
+                    <h3 class="text-xl font-bold text-green-900">Question Posted Successfully!</h3>
+                    <p class="text-green-700">Your question has been posted to the Q&A board.</p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <a href="/qa-board" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-all">
+                    View Q&A Board
+                </a>
+                <button onclick="resetForm()" class="bg-white text-green-700 px-6 py-3 rounded-lg font-semibold border-2 border-green-600 hover:bg-green-50 transition-all">
+                    Ask Another Question
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const form = document.getElementById('question-form');
+    const successMessage = document.getElementById('success-message');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const question = {
+            id: Date.now(),
+            subject: document.getElementById('subject').value,
+            class: document.getElementById('class').value,
+            title: document.getElementById('title').value,
+            description: document.getElementById('description').value,
+            timeAgo: 'Just now',
+            timestamp: new Date().toISOString()
+        };
+        
+        // Save to localStorage
+        let myQuestions = JSON.parse(localStorage.getItem('myQuestions') || '[]');
+        myQuestions.unshift(question); // Add to beginning of array
+        localStorage.setItem('myQuestions', JSON.stringify(myQuestions));
+        
+        // Show success message
+        form.style.display = 'none';
+        successMessage.classList.remove('hidden');
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function resetForm() {
+        form.reset();
+        form.style.display = 'block';
+        successMessage.classList.add('hidden');
+    }
+</script>

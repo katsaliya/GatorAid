@@ -1,0 +1,378 @@
+{{!-- Search Study Groups Page --}}
+
+<!-- Hero Section -->
+<section class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gray-600 mb-6">
+            Find Study Groups
+        </h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-10">
+            Browse and join study groups in your courses. Collaborate with classmates and succeed together.
+        </p>
+        <button class="bg-white text-gray-800 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-gray-300 hover:border-indigo-600 transition-all">
+            <i class="fas fa-plus mr-2"></i>Create New Group
+        </button>
+    </div>
+</section>
+
+<!-- Search and Filter Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Browse Study Groups</h2>
+        <p class="text-lg text-gray-600 mb-12">Search and filter to find the perfect group for you</p>
+        
+        <!-- Search Bar -->
+        <div class="mb-8">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    placeholder="Search by course, subject, or topic..." 
+                    class="w-full px-6 py-5 pl-14 text-lg border-2 border-gray-300 rounded-2xl focus:outline-none focus:border-indigo-600 shadow-lg"
+                />
+                <i class="fas fa-search absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-slate-900 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 font-semibold transition-all">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-4 mb-8">
+            <select class="px-6 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                <option>All Subjects</option>
+                <option>Mathematics</option>
+                <option>Computer Science</option>
+                <option>Chemistry</option>
+                <option>Physics</option>
+                <option>Biology</option>
+                <option>English</option>
+                <option>History</option>
+            </select>
+            
+            <select class="px-6 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                <option>All Meeting Times</option>
+                <option>Morning (8 AM - 12 PM)</option>
+                <option>Afternoon (12 PM - 5 PM)</option>
+                <option>Evening (5 PM - 9 PM)</option>
+            </select>
+            
+            <select class="px-6 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                <option>All Availability</option>
+                <option>Open Groups</option>
+                <option>Almost Full</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- Available Study Groups Grid -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Study Group Card 1 -->
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover" id="card-1">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-calculator text-indigo-600 text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                        Open
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Calculus II Study Group</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Weekly study sessions for MATH 226. Focus on integration and series.
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>8/15 members</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Tuesdays, 3:00 PM</span>
+                </div>
+                <a href="#" onclick="toggleJoinGroup(event, 1)" class="join-btn block w-full bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-center border-2 border-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                    <i class="fas fa-plus mr-2"></i>Join Group
+                </a>
+            </div>
+
+            <!-- Study Group Card 2 -->
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover" id="card-2">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-code text-purple-600 text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                        Open
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">CSC 413 Project Team</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Working on final project for Software Development. Flask & React.
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>5/10 members</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Thursdays, 5:00 PM</span>
+                </div>
+                <a href="#" onclick="toggleJoinGroup(event, 2)" class="join-btn block w-full bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-center border-2 border-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                    <i class="fas fa-plus mr-2"></i>Join Group
+                </a>
+            </div>
+
+            <!-- Study Group Card 3 -->
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover" id="card-3">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-flask text-teal-600 text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                        Open
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Chemistry Lab Partners</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    CHEM 115 lab group. Preparing for midterm exams together.
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>4/12 members</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Mondays, 4:00 PM</span>
+                </div>
+                <a href="#" onclick="toggleJoinGroup(event, 3)" class="join-btn block w-full bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-center border-2 border-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                    <i class="fas fa-plus mr-2"></i>Join Group
+                </a>
+            </div>
+
+            <!-- Study Group Card 4 -->
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover" id="card-4">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-brain text-orange-600 text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                        Open
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Linear Algebra Study Hall</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Collaborative learning for MATH 245. All skill levels welcome!
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>6/12 members</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Wednesdays, 2:00 PM</span>
+                </div>
+                <a href="#" onclick="toggleJoinGroup(event, 4)" class="join-btn block w-full bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-center border-2 border-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                    <i class="fas fa-plus mr-2"></i>Join Group
+                </a>
+            </div>
+
+            <!-- Study Group Card 5 -->
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover" id="card-5">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-laptop-code text-green-600 text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                        Open
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Data Structures Study Group</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    CSC 316 exam prep. Working through practice problems together.
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>4/10 members</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Fridays, 1:00 PM</span>
+                </div>
+                <a href="#" onclick="toggleJoinGroup(event, 5)" class="join-btn block w-full bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-center border-2 border-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                    <i class="fas fa-plus mr-2"></i>Join Group
+                </a>
+            </div>
+
+            <!-- Study Group Card 6 -->
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover" id="card-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-atom text-pink-600 text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                        Open
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Physics 101 Problem Solving</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Mechanics and thermodynamics homework help sessions.
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>7/15 members</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Mondays, 6:00 PM</span>
+                </div>
+                <a href="#" onclick="toggleJoinGroup(event, 6)" class="join-btn block w-full bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-center border-2 border-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                    <i class="fas fa-plus mr-2"></i>Join Group
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .joined {
+        background-color: #e0f2fe;
+        border-color: #0284c7;
+    }
+</style>
+
+<script>
+    // Dummy data for groups
+    const groupsData = {
+        1: {
+            id: 1,
+            name: 'Calculus II Study Group',
+            description: 'Weekly study sessions for MATH 226. Focus on integration and series.',
+            members: '8 members',
+            meetingTime: 'Tuesdays, 3:00 PM',
+            icon: 'fa-calculator',
+            iconBg: 'bg-indigo-100',
+            iconColor: 'text-indigo-600'
+        },
+        2: {
+            id: 2,
+            name: 'CSC 413 Project Team',
+            description: 'Working on final project for Software Development. Flask & React.',
+            members: '5 members',
+            meetingTime: 'Thursdays, 5:00 PM',
+            icon: 'fa-code',
+            iconBg: 'bg-purple-100',
+            iconColor: 'text-purple-600'
+        },
+        3: {
+            id: 3,
+            name: 'Chemistry Lab Partners',
+            description: 'CHEM 115 lab group. Preparing for midterm exams together.',
+            members: '4 members',
+            meetingTime: 'Mondays, 4:00 PM',
+            icon: 'fa-flask',
+            iconBg: 'bg-teal-100',
+            iconColor: 'text-teal-600'
+        },
+        4: {
+            id: 4,
+            name: 'Linear Algebra Study Hall',
+            description: 'Collaborative learning for MATH 245. All skill levels welcome!',
+            members: '6 members',
+            meetingTime: 'Wednesdays, 2:00 PM',
+            icon: 'fa-brain',
+            iconBg: 'bg-orange-100',
+            iconColor: 'text-orange-600'
+        },
+        5: {
+            id: 5,
+            name: 'Data Structures Study Group',
+            description: 'CSC 316 exam prep. Working through practice problems together.',
+            members: '4 members',
+            meetingTime: 'Fridays, 1:00 PM',
+            icon: 'fa-laptop-code',
+            iconBg: 'bg-green-100',
+            iconColor: 'text-green-600'
+        },
+        6: {
+            id: 6,
+            name: 'Physics 101 Problem Solving',
+            description: 'Mechanics and thermodynamics homework help sessions.',
+            members: '7 members',
+            meetingTime: 'Mondays, 6:00 PM',
+            icon: 'fa-atom',
+            iconBg: 'bg-pink-100',
+            iconColor: 'text-pink-600'
+        }
+    };
+
+    let joinedGroups = JSON.parse(localStorage.getItem('joinedGroups') || '[]');
+    const joinedGroupIds = new Set(joinedGroups.map(g => g.id));
+
+    function toggleJoinGroup(event, groupId) {
+        event.preventDefault();
+        
+        const button = event.currentTarget;
+        const card = document.getElementById(`card-${groupId}`);
+        
+        if (joinedGroupIds.has(groupId)) {
+            // Leave group
+            joinedGroupIds.delete(groupId);
+            let storedGroups = JSON.parse(localStorage.getItem('joinedGroups') || '[]');
+            storedGroups = storedGroups.filter(g => g.id !== groupId);
+            localStorage.setItem('joinedGroups', JSON.stringify(storedGroups));
+            
+            button.innerHTML = '<i class="fas fa-plus mr-2"></i>Join Group';
+            button.classList.remove('bg-green-600', 'border-green-600', 'text-white');
+            button.classList.add('bg-white', 'text-indigo-600', 'border-indigo-600');
+            card.classList.remove('joined');
+        } else {
+            // Join group
+            joinedGroupIds.add(groupId);
+            const groupData = groupsData[groupId];
+            let storedGroups = JSON.parse(localStorage.getItem('joinedGroups') || '[]');
+            storedGroups.push(groupData);
+            localStorage.setItem('joinedGroups', JSON.stringify(storedGroups));
+            
+            button.innerHTML = '<i class="fas fa-check mr-2"></i>Joined';
+            button.classList.remove('bg-white', 'text-indigo-600');
+            button.classList.add('bg-green-600', 'text-white', 'border-green-600');
+            card.classList.add('joined');
+            
+            // Show success message
+            showSuccessMessage(card);
+        }
+    }
+
+    function showSuccessMessage(card) {
+        const message = document.createElement('div');
+        message.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mt-4 text-sm';
+        message.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Successfully joined! Check "My Sessions" in <a href="/study-groups" class="underline font-semibold">Study Groups</a> to view.';
+        card.appendChild(message);
+        
+        setTimeout(() => {
+            message.remove();
+        }, 4000);
+    }
+    
+    // Check which groups are already joined on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        joinedGroupIds.forEach(groupId => {
+            const button = document.querySelector(`#card-${groupId} .join-btn`);
+            const card = document.getElementById(`card-${groupId}`);
+            if (button && card) {
+                button.innerHTML = '<i class="fas fa-check mr-2"></i>Joined';
+                button.classList.remove('bg-white', 'text-indigo-600');
+                button.classList.add('bg-green-600', 'text-white', 'border-green-600');
+                card.classList.add('joined');
+            }
+        });
+    });
+</script>

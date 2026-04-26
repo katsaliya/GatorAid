@@ -1,0 +1,118 @@
+<!-- Hero Section -->
+<div class="bg-gray-200  text-slate-900 py-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center">
+            <h1 class="text-6xl font-bold mb-4">
+                🎓 Gator Aid Resources
+            </h1>
+            <p class="text-xl text-slate-900 mb-8">
+                Your one-stop hub for academic success, career tips, and wellness resources
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Category Filter -->
+<div class="sticky top-0 bg-white shadow-lg z-20 py-4 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-wrap gap-3 justify-center">
+            <button onclick="filterCategory('all')" class="category-badge bg-slate-900 text-white px-6 py-3 rounded-full font-semibold shadow-md hover:bg-slate-700 transition">
+                All
+            </button>
+            <button onclick="filterCategory('tutoring')" class="category-badge bg-slate-200 text-slate-900 px-6 py-3 rounded-full font-semibold shadow-sm hover:bg-slate-300 transition">
+                📚 Tutoring
+            </button>
+            <button onclick="filterCategory('wellness')" class="category-badge bg-slate-200 text-slate-900 px-6 py-3 rounded-full font-semibold shadow-sm hover:bg-slate-300 transition">
+                🧠 Wellness
+            </button>
+            <button onclick="filterCategory('templates')" class="category-badge bg-slate-200 text-slate-900 px-6 py-3 rounded-full font-semibold shadow-sm hover:bg-slate-300 transition">
+                📝 Templates
+            </button>
+            <button onclick="filterCategory('career')" class="category-badge bg-slate-200 text-slate-900 px-6 py-3 rounded-full font-semibold shadow-sm hover:bg-slate-300 transition">
+                💼 Career
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 py-16">
+    
+    <!-- 1. HERO FEATURED - Magazine Style -->
+    <div id="heroFeatured" class="mb-16">
+        <!-- Will be populated by JS -->
+    </div>
+
+    <!-- 2. HORIZONTAL SCROLL - Templates -->
+    <div id="templatesSection" class="mb-16">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                <span class="text-4xl">📝</span> Quick Downloads
+            </h2>
+            <button onclick="scrollTemplates('right')" class="text-slate-700 font-semibold flex items-center gap-2 hover:text-slate-900 transition">
+                View All 
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+        <div id="templatesScroll" class="scroll-container gap-4 pb-4">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <!-- 3. LIST VIEW - Tutoring Tips -->
+    <div id="tutoringSection" class="mb-16">
+        <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+            <span class="text-4xl">📚</span> Tutoring Success Guide
+        </h2>
+        <div id="tutoringList" class="space-y-4">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <!-- 4. ACCORDION - Wellness -->
+    <div id="wellnessSection" class="mb-16">
+        <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+            <span class="text-4xl">🧠</span> Mental Health & Wellness
+        </h2>
+        <div id="wellnessAccordion" class="space-y-3">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <!-- 6. GRID WITH SIDEBAR - Career -->
+    <div id="careerSection" class="mb-16">
+        <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+            <span class="text-4xl">💼</span> Career Development
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2" id="careerMain">
+                <!-- Will be populated by JS -->
+            </div>
+            <div class="space-y-4" id="careerSidebar">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- No Results -->
+    <div id="noResults" class="hidden text-center py-16">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-2xl font-semibold text-slate-900 mb-2">No resources found</h3>
+        <p class="text-slate-600">Try adjusting your search or filter</p>
+    </div>
+
+</div>
+
+<!-- Floating Action Button -->
+<button onclick="scrollToTop()" class="fixed bottom-8 right-8 bg-slate-900 text-white p-4 rounded-full shadow-xl hover:bg-slate-700 hover:shadow-2xl transition hover:scale-110">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+</button>
+<link rel="stylesheet" href="/BlogPage.css">
+
+<script src="resources-data.js"></script>
+<script src="resources-app.js"></script>

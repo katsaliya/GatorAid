@@ -1,0 +1,145 @@
+<!-- Navigation -->
+<nav class="bg-slate-900 shadow-sm sticky top-0 z-50">
+    <div class="max-w-10xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-slate-400 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-100">Gator Aid</h1>
+                    <p class="text-xs text-slate-100">Tutoring & Academic Support</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-12">
+                <a href="/" class="text-slate-100 hover:text-indigo-400 font-medium transition">
+                    <i class="fas fa-home mr-1"></i> Home
+                </a>
+                
+                <a href="/search" class="text-slate-100 hover:text-indigo-400 font-medium transition">
+                    <i class="fas fa-search mr-1"></i> Find Tutors
+                </a>
+                <a href="/blog" class="text-slate-100 hover:text-indigo-400 font-medium transition">
+                    <i class="fas fa-calendar-alt mr-1"></i> Blog
+                </a>
+                <a href="/gator-connect" class="text-slate-100 hover:text-indigo-400 font-medium transition">
+                    <i class="fas fa-cog mr-1"></i> Gator Connect
+                </a>
+                <a href="/faq" class="text-slate-100 hover:text-indigo-400 font-medium transition">
+                    <i class="fas fa-question-circle mr-1"></i> FAQ's
+                </a>
+                <a href="/about" class="text-slate-100 hover:text-indigo-400 font-medium transition">
+                    <i class="fas fa-users mr-1"></i> Our Team
+                </a>
+            </div>
+            
+            <!-- Right Side: Dashboard Switcher + Profile -->
+            <div class="flex items-center space-x-4">
+                
+                <!-- Dashboard Switcher (Only visible for approved tutors) -->
+                <div id="dashboardSwitcher" class="hidden relative">
+                    <button id="dashboardSwitcherBtn" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-100 px-4 py-2 rounded-lg font-medium transition focus:outline-none border border-slate-600">
+                        <i id="dashboardIcon" class="fas fa-th-large"></i>
+                        <span id="dashboardLabel">Student</span>
+                        <i class="fas fa-chevron-down text-xs ml-1"></i>
+                    </button>
+                    
+                    <!-- Switcher Dropdown -->
+                    <div id="dashboardDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-200 py-2 z-50">
+                        <div class="px-4 py-2 border-b border-gray-100">
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Switch Dashboard</p>
+                        </div>
+                        <a href="/student-dashboard" class="dashboard-option flex items-center px-4 py-3 hover:bg-gray-50 transition" data-dashboard="student">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-user-graduate text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Student</p>
+                                <p class="text-xs text-gray-500">View as a student</p>
+                            </div>
+                            <i id="studentCheck" class="fas fa-check text-green-500 ml-auto hidden"></i>
+                        </a>
+                        <a href="/tutor-dashboard" class="dashboard-option flex items-center px-4 py-3 hover:bg-gray-50 transition" data-dashboard="tutor">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-chalkboard-teacher text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Tutor</p>
+                                <p class="text-xs text-gray-500">Manage your tutoring</p>
+                            </div>
+                            <i id="tutorCheck" class="fas fa-check text-green-500 ml-auto hidden"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Profile Icon with Dropdown -->
+                <div class="relative">
+                    <button id="profileButton" class="flex items-center space-x-2 text-slate-100 hover:text-indigo-400 transition focus:outline-none">
+                        <div id="profileIcon" class="w-10 h-10 bg-gray-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    
+                    <!-- Dropdown Menu -->
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <!-- Content populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-slate-100">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slate-800 border-t border-slate-700">
+        <div class="px-4 py-3 space-y-3">
+            <a href="/" class="block text-slate-100 hover:text-indigo-400 font-medium py-2">
+                <i class="fas fa-home mr-2"></i> Home
+            </a>
+            <a href="/about" class="block text-slate-100 hover:text-indigo-400 font-medium py-2">
+                <i class="fas fa-users mr-2"></i> Our Team
+            </a>
+            <a href="/search" class="block text-slate-100 hover:text-indigo-400 font-medium py-2">
+                <i class="fas fa-search mr-2"></i> Find Tutors
+            </a>
+            <a href="/blog" class="block text-slate-100 hover:text-indigo-400 font-medium py-2">
+                <i class="fas fa-calendar-alt mr-2"></i> Blog
+            </a>
+            <a href="/gator-connect" class="block text-slate-100 hover:text-indigo-400 font-medium py-2">
+                <i class="fas fa-cog mr-2"></i> Gator Connect
+            </a>
+            <a href="/faq" class="block text-slate-100 hover:text-indigo-400 font-medium py-2">
+                <i class="fas fa-question-circle mr-2"></i> FAQ's
+            </a>
+            
+            <!-- Mobile Dashboard Switcher (Only for tutors) -->
+            <div id="mobileDashboardSwitcher" class="hidden border-t border-slate-700 pt-3 mt-3">
+                <p class="text-xs text-slate-400 font-medium uppercase tracking-wide mb-2">Switch Dashboard</p>
+                <a href="/student-dashboard" class="flex items-center text-slate-100 hover:text-indigo-400 font-medium py-2">
+                    <i class="fas fa-user-graduate mr-2"></i> Student Dashboard
+                </a>
+                <a href="/tutor-dashboard" class="flex items-center text-slate-100 hover:text-indigo-400 font-medium py-2">
+                    <i class="fas fa-chalkboard-teacher mr-2"></i> Tutor Dashboard
+                </a>
+            </div>
+            
+            <!-- Mobile Profile Menu -->
+            <div id="mobileProfileMenu" class="border-t border-slate-700 pt-3 mt-3">
+                <!-- Content populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Link to external CSS and JS -->
+<link rel="stylesheet" href="/nav.css">
+<script src="/nav.js"></script>
+<script src="/dashboard-switcher.js"></script>

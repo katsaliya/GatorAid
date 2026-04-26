@@ -1,0 +1,155 @@
+{{!-- Study Groups Page --}}
+
+<!-- Hero Section -->
+<section class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gray-600 mb-6">
+            Study Groups
+        </h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Find study groups to join and manage your current groups all in one place.
+        </p>
+    </div>
+</section>
+
+<!-- Search for Groups Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">Search for Study Groups</h2>
+            <p class="text-lg text-gray-600">Find and join study groups in your courses</p>
+        </div>
+        
+        <div class="bg-gray-50 rounded-2xl p-8 md:p-12 border border-gray-200 shadow-md">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex-1 text-center md:text-left">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                        <i class="fas fa-search text-indigo-600 mr-3"></i>
+                        Browse Available Groups
+                    </h3>
+                    <p class="text-lg text-gray-600 mb-4 md:mb-0">
+                        Explore study groups across all subjects. Filter by course, meeting time, and availability to find the perfect match for your learning style.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="/study-groups-search" class="bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition-all whitespace-nowrap">
+                        <i class="fas fa-search mr-2"></i>Search Groups
+                    </a>
+                    <button class="bg-white text-gray-800 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-gray-300 hover:border-indigo-600 transition-all whitespace-nowrap">
+                        <i class="fas fa-plus mr-2"></i>Create Group
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- My Sessions Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">My Sessions</h2>
+            <p class="text-lg text-gray-600">Study groups you're currently a member of</p>
+        </div>
+        
+        <!-- Empty State -->
+        <div class="text-center py-16" id="empty-state">
+            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-users text-gray-400 text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">No Study Groups Yet</h3>
+            <p class="text-gray-600 mb-8 max-w-md mx-auto">
+                You haven't joined any study groups yet. Click "Search Groups" above to browse available groups and start collaborating with classmates!
+            </p>
+            <a href="/search-groups" class="inline-block bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition-all">
+                <i class="fas fa-search mr-2"></i>Find Study Groups
+            </a>
+        </div>
+
+        <!-- Groups Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="groups-container" style="display: none;"></div>
+    </div>
+</section>
+
+<style>
+    .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<script>
+    // Load joined groups from localStorage
+    function loadMyGroups() {
+        const joinedGroups = JSON.parse(localStorage.getItem('joinedGroups') || '[]');
+        const emptyState = document.getElementById('empty-state');
+        const groupsContainer = document.getElementById('groups-container');
+        
+        if (joinedGroups.length === 0) {
+            emptyState.style.display = 'block';
+            groupsContainer.style.display = 'none';
+        } else {
+            emptyState.style.display = 'none';
+            groupsContainer.style.display = 'grid';
+            
+            // Clear container
+            groupsContainer.innerHTML = '';
+            
+            // Add each group
+            joinedGroups.forEach(group => {
+                const groupCard = createGroupCard(group);
+                groupsContainer.innerHTML += groupCard;
+            });
+        }
+    }
+    
+    function createGroupCard(group) {
+        return `
+            <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-14 h-14 ${group.iconBg} rounded-xl flex items-center justify-center">
+                        <i class="fas ${group.icon} ${group.iconColor} text-2xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">
+                        Active
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">${group.name}</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    ${group.description}
+                </p>
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>${group.members}</span>
+                </div>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>${group.meetingTime}</span>
+                </div>
+                <div class="flex gap-2">
+                    <a href="#" class="flex-1 bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold text-center hover:bg-indigo-700 transition-all">
+                        View Group
+                    </a>
+                    <button onclick="leaveGroup(${group.id})" class="px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-red-500 hover:text-red-500 transition-all" title="Leave Group">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+    
+    function leaveGroup(groupId) {
+        if (confirm('Are you sure you want to leave this group?')) {
+            let joinedGroups = JSON.parse(localStorage.getItem('joinedGroups') || '[]');
+            joinedGroups = joinedGroups.filter(g => g.id !== groupId);
+            localStorage.setItem('joinedGroups', JSON.stringify(joinedGroups));
+            loadMyGroups();
+        }
+    }
+    
+    // Load groups on page load
+    document.addEventListener('DOMContentLoaded', loadMyGroups);
+</script>

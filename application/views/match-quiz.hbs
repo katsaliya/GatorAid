@@ -1,0 +1,343 @@
+<!-- Match Quiz Page -->
+<div class="max-w-4xl mx-auto px-4 py-24">
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <h1 class="text-5xl font-bold text-slate-900 mb-4">
+      Find Your Best-Fit Tutor
+    </h1>
+    <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
+      Answer a few quick questions about your preferences and we’ll use this
+      information to match you with tutors that fit your needs.
+    </p>
+  </div>
+
+  <!-- Quiz Card -->
+  <div class="bg-white rounded-2xl shadow-lg p-8">
+    <form
+      id="matchQuizForm"
+      action="/match-quiz"
+      method="POST"
+      class="space-y-8"
+    >
+      {{! Q1: Course / subject }}
+      <div>
+        <label
+          for="subject"
+          class="block text-sm font-semibold text-slate-800 mb-2"
+        >
+          What course or subject do you need help with?
+        </label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          placeholder="e.g., CSC 648, Calculus I, Writing, Statistics"
+          class="block w-full rounded-xl border border-slate-300 px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+          required
+        />
+      </div>
+
+      {{! Q2: Preferred time of day }}
+      <div>
+        <p class="block text-sm font-semibold text-slate-800 mb-2">
+          What time of day do you prefer for tutoring?
+        </p>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm text-slate-700"
+        >
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="preferredTime"
+              value="morning"
+              class="h-4 w-4 text-indigo-600"
+              required
+            />
+            <span>Morning<br /><span class="text-xs text-slate-500">8am – 12pm</span></span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="preferredTime"
+              value="afternoon"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Afternoon<br /><span class="text-xs text-slate-500">12pm – 5pm</span></span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="preferredTime"
+              value="evening"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Evening<br /><span class="text-xs text-slate-500">5pm – 9pm</span></span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="preferredTime"
+              value="flexible"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Flexible / depends on the week</span>
+          </label>
+        </div>
+      </div>
+
+      {{! Q3: Day(s) of the week }}
+      <div>
+        <p class="block text-sm font-semibold text-slate-800 mb-2">
+          Which days usually work for you?
+        </p>
+        <p class="text-xs text-slate-500 mb-2">You can select more than one.</p>
+        <div
+          class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm text-slate-700"
+        >
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="mon"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Mon</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="tue"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Tue</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="wed"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Wed</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="thu"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Thu</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="fri"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Fri</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="sat"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Sat</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="checkbox"
+              name="availableDays[]"
+              value="sun"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Sun</span>
+          </label>
+        </div>
+      </div>
+
+      {{! Q4: Session mode }}
+      <div>
+        <p class="block text-sm font-semibold text-slate-800 mb-2">
+          Do you prefer in-person or online tutoring?
+        </p>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-700"
+        >
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="sessionMode"
+              value="in-person"
+              class="h-4 w-4 text-indigo-600"
+              required
+            />
+            <span>In-person on campus</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="sessionMode"
+              value="online"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Online / virtual</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="sessionMode"
+              value="either"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Either is fine</span>
+          </label>
+        </div>
+      </div>
+
+      {{! Q5: Focus / goal }}
+      <div>
+        <p class="block text-sm font-semibold text-slate-800 mb-2">
+          What is your main goal for tutoring?
+        </p>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700"
+        >
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="goal"
+              value="concepts"
+              class="h-4 w-4 text-indigo-600"
+              required
+            />
+            <span>Understand course concepts better</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="goal"
+              value="homework"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Get help with homework / assignments</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="goal"
+              value="exam-prep"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Prepare for quizzes / exams</span>
+          </label>
+          <label
+            class="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-2 cursor-pointer hover:border-indigo-500"
+          >
+            <input
+              type="radio"
+              name="goal"
+              value="long-term"
+              class="h-4 w-4 text-indigo-600"
+            />
+            <span>Long-term support for the semester</span>
+          </label>
+        </div>
+      </div>
+
+      {{! Q6: Learning style }}
+      <div>
+        <p class="block text-sm font-semibold text-slate-800 mb-2">
+          What kind of tutoring style works best for you?
+        </p>
+        <select
+          id="learningStyle"
+          name="learningStyle"
+          class="block w-full rounded-xl border border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        >
+          <option value="" selected>Choose one (optional)</option>
+          <option value="step-by-step">Step-by-step explanations</option>
+          <option value="practice-problems">Lots of practice problems</option>
+          <option value="discussion">Discussion &amp; big-picture understanding</option>
+          <option value="hands-on">Hands-on / coding together</option>
+        </select>
+      </div>
+
+      {{! Q7: Extra notes }}
+      <div>
+        <label
+          for="notes"
+          class="block text-sm font-semibold text-slate-800 mb-2"
+        >
+          Anything else we should know to match you with a tutor?
+        </label>
+        <p class="text-xs text-slate-500 mb-2">
+          (Optional) You can mention specific topics, accommodations, or tutor
+          preferences.
+        </p>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="4"
+          class="block w-full rounded-xl border border-slate-300 px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+          placeholder="e.g., I struggle with proofs, I prefer someone who can explain slowly with examples, I’m a commuter student, etc."
+        ></textarea>
+      </div>
+
+      {{! Submit }}
+      <div class="flex justify-end">
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+        >
+          Match me with tutors
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () { var form =
+    document.getElementById("matchQuizForm"); if (!form) return;
+    form.addEventListener("submit", function (event) { event.preventDefault();
+    alert("Your quiz has been submitted successfully!"); form.reset(); }); });
+  </script>
+</div>

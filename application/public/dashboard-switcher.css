@@ -1,0 +1,172 @@
+/* ===== DASHBOARD SWITCHER STYLES ===== */
+
+/* Switcher Button */
+#dashboardSwitcherBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    color: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#dashboardSwitcherBtn:hover {
+    background-color: #334155;
+    border-color: #64748b;
+}
+
+#dashboardSwitcherBtn i:first-child {
+    font-size: 1rem;
+}
+
+#dashboardSwitcherBtn i:last-child {
+    font-size: 0.625rem;
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+}
+
+#dashboardSwitcher:has(#dashboardDropdown:not(.hidden)) #dashboardSwitcherBtn i:last-child {
+    transform: rotate(180deg);
+}
+
+/* Dropdown */
+#dashboardDropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 240px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    z-index: 100;
+}
+
+#dashboardDropdown .dashboard-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+#dashboardDropdown .dashboard-option:hover {
+    background-color: #f8fafc;
+}
+
+#dashboardDropdown .dashboard-option .w-10 {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+#dashboardDropdown .dashboard-option p {
+    margin: 0;
+}
+
+#dashboardDropdown .dashboard-option p:first-child {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.9375rem;
+}
+
+#dashboardDropdown .dashboard-option p:last-child {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+#dashboardDropdown .dashboard-option .fa-check {
+    margin-left: auto;
+    color: #22c55e;
+}
+
+/* Header in dropdown */
+#dashboardDropdown > div:first-child {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+#dashboardDropdown > div:first-child p {
+    font-size: 0.6875rem;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+/* Active state indicator */
+.dashboard-option.active {
+    background-color: #f0fdf4;
+}
+
+/* Mobile Switcher Styles */
+#mobileDashboardSwitcher {
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+#mobileDashboardSwitcher p {
+    font-size: 0.6875rem;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+#mobileDashboardSwitcher a {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    color: #f1f5f9;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+#mobileDashboardSwitcher a:hover {
+    color: #818cf8;
+}
+
+#mobileDashboardSwitcher a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Animation for dropdown */
+#dashboardDropdown {
+    animation: dropdownFadeIn 0.15s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    #dashboardSwitcher {
+        display: none !important;
+    }
+}

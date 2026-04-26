@@ -1,0 +1,581 @@
+<section id="home" class="bg-gray-100 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gray-600  mb-6">
+                Welcome to Gator Aid 
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
+                Tutoring & Academic Support Center
+            </h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-10">
+                Your personalized gateway to academic excellence. Connect with expert tutors, join study groups, and access resources designed for your success.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+               <a href="/search"
+            class="bg-white text-gray-800 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-gray-300 hover:border-indigo-600 transition-all">
+        Find a Tutor <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+        
+       <a href="/about-gator-aid" class="bg-white text-gray-800 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-gray-300 hover:border-indigo-600 transition-all">
+                    Learn More
+                </a>
+        <a href="/become-tutor" class="bg-white text-gray-800 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-gray-300 hover:border-indigo-600 transition-all">
+                    Become a Tutor
+                </a>
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- What is TASC Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-6">What is Gator Aid?</h2>
+            <p class="text-lg text-gray-600 text-center max-w-4xl mx-auto mb-12">
+                Gator Aid is your comprehensive academic support platform, combining real-time assistance, personalized matching, and campus integration to create an unparalleled learning experience.
+            </p>
+            
+            
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Personalized Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg  hover-lift border border-gray-100">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-star text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Personalized</h3>
+                    <p class="text-gray-600">
+                        Match with tutors aligned to your learning style and academic needs through our intelligent quiz system.
+                    </p>
+                </div>
+                
+                <!-- Real-Time Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Real-Time</h3>
+                    <p class="text-gray-600">
+                        Get instant help through our Q/A board and see which tutors are available for immediate sessions.
+                    </p>
+                </div>
+                
+                <!-- Campus-Integrated Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-map-marked-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Campus-Integrated</h3>
+                    <p class="text-gray-600">
+                        Navigate easily with our interactive campus map showing tutoring centers and office locations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Tutor Section - NEW -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Find Your Perfect Tutor</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Search by subject, department, or tutor name to find the right match for your needs
+                </p>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="max-w-6xl mx-auto mb-6">
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <!-- Category Dropdown -->
+                        <div class="md:w-1/4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                            <select id="tutor-category" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600 bg-white">
+                                <option value="">All (default)</option>
+                                <option value="cs">Computer Science</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="math">Mathematics</option>
+                                <option value="physics">Physics</option>
+                                <option value="business">Business</option>
+                                <option value="science">Science</option>
+                                <option value="arts">Arts</option>
+                            </select>
+                        </div>
+
+                        <!-- Search Text -->
+                        <div class="flex-1">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Search text</label>
+                            <input 
+                                type="text" 
+                                id="tutor-search-input"
+                                placeholder="Search tutor bio"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600"
+                            />
+                        </div>
+
+                        <!-- Search Button -->
+                        <div class="md:w-auto flex items-end">
+                            <button id="search-tutors-btn" class="w-full md:w-auto bg-slate-900 text-white px-8 py-3 rounded-lg font-semibold hover:bg-slate-800 transition-all">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div id="tutor-results-section" class="max-w-6xl mx-auto" style="display: none;">
+                <!-- Results Header -->
+                <div class="mb-6 flex justify-between items-center">
+                    <p class="text-gray-600">Showing 6 results</p>
+                    <button id="clear-filters-btn" class="text-indigo-600 hover:text-indigo-700 font-semibold text-sm">
+                        Clear filters
+                    </button>
+                </div>
+
+                <!-- Tutors List - Compact Line Format -->
+                <div class="space-y-4 mb-8">
+                    <!-- Tutor Row 1 -->
+                    <div class="bg-white rounded-lg p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-4 flex-1 min-w-[300px]">
+                                <div class="w-14 h-14 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold flex-shrink-0">
+                                    JD
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900">Tutor #1</h3>
+                                    <p class="text-sm text-gray-600">Accounting and marketing help</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <span class="px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-semibold">Business</span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm font-semibold text-gray-900">4.7</span>
+                                    <span class="text-sm text-gray-500">(8 reviews)</span>
+                                </div>
+                                <a href="/search" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 transition-all text-sm">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutor Row 2 -->
+                    <div class="bg-white rounded-lg p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-4 flex-1 min-w-[300px]">
+                                <div class="w-14 h-14 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold flex-shrink-0">
+                                    SK
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900">Tutor #2</h3>
+                                    <p class="text-sm text-gray-600">Biology and chemistry labs</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <span class="px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-semibold">Science</span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm font-semibold text-gray-900">4.5</span>
+                                    <span class="text-sm text-gray-500">(5 reviews)</span>
+                                </div>
+                                <a href="/search" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 transition-all text-sm">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutor Row 3 -->
+                    <div class="bg-white rounded-lg p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-4 flex-1 min-w-[300px]">
+                                <div class="w-14 h-14 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-bold flex-shrink-0">
+                                    MC
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900">Tutor #3</h3>
+                                    <p class="text-sm text-gray-600">Statics and circuits</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <span class="px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-semibold">Engineering</span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm font-semibold text-gray-900">4.6</span>
+                                    <span class="text-sm text-gray-500">(6 reviews)</span>
+                                </div>
+                                <a href="/search" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 transition-all text-sm">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutor Row 4 -->
+                    <div class="bg-white rounded-lg p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-4 flex-1 min-w-[300px]">
+                                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold flex-shrink-0">
+                                    EM
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900">Tutor #4</h3>
+                                    <p class="text-sm text-gray-600">Calculus and differential equations</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <span class="px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-semibold">Mathematics</span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm font-semibold text-gray-900">4.9</span>
+                                    <span class="text-sm text-gray-500">(12 reviews)</span>
+                                </div>
+                                <a href="/search" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 transition-all text-sm">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutor Row 5 -->
+                    <div class="bg-white rounded-lg p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-4 flex-1 min-w-[300px]">
+                                <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold flex-shrink-0">
+                                    AP
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900">Tutor #5</h3>
+                                    <p class="text-sm text-gray-600">Python, Java, and data structures</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <span class="px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-semibold">Computer Science</span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm font-semibold text-gray-900">5.0</span>
+                                    <span class="text-sm text-gray-500">(10 reviews)</span>
+                                </div>
+                                <a href="/search" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 transition-all text-sm">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutor Row 6 -->
+                    <div class="bg-white rounded-lg p-5 shadow-md border border-gray-200 hover:shadow-lg transition-all">
+                        <div class="flex items-center justify-between gap-4 flex-wrap">
+                            <div class="flex items-center gap-4 flex-1 min-w-[300px]">
+                                <div class="w-14 h-14 bg-pink-100 rounded-full flex items-center justify-center text-pink-600 font-bold flex-shrink-0">
+                                    LN
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900">Tutor #6</h3>
+                                    <p class="text-sm text-gray-600">Organic chemistry and biochemistry</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <span class="px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-semibold">Science</span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm font-semibold text-gray-900">4.8</span>
+                                    <span class="text-sm text-gray-500">(7 reviews)</span>
+                                </div>
+                                <a href="/search" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 transition-all text-sm">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View All Tutors Button -->
+                <div class="text-center">
+                    <a href="/search" class="inline-flex items-center bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition-all">
+                        View All Tutors
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Show tutor results when search button is clicked
+        document.getElementById('search-tutors-btn').addEventListener('click', function() {
+            const resultsSection = document.getElementById('tutor-results-section');
+            resultsSection.style.display = 'block';
+            // Smooth scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Clear filters and hide results
+        document.getElementById('clear-filters-btn').addEventListener('click', function() {
+            document.getElementById('tutor-search-input').value = '';
+            document.getElementById('tutor-category').value = '';
+            document.getElementById('tutor-results-section').style.display = 'none';
+            // Scroll back to search bar
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Also show results when pressing Enter in search input
+        document.getElementById('tutor-search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('search-tutors-btn').click();
+            }
+        });
+    </script>
+
+    <!-- Everything You Need Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Everything You Need to Succeed</h2>
+            <p class="text-lg text-gray-600 text-center mb-16">
+                Explore our comprehensive suite of tools designed for academic excellence
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Find Expert Tutors -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Find Expert Tutors</h3>
+                    <p class="text-gray-600 mb-4">
+                        Search, filter, and connect with verified tutors across all subjects and departments.
+                    </p>
+                    <a href="/search" class="text-indigo-600 font-semibold hover:text-indigo-700">
+                        Explore Tutors <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Q/A Board -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-comments text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Q/A Board</h3>
+                    <p class="text-gray-600 mb-4">
+                        Get rapid answers outside scheduled hours. Post questions and receive expert responses quickly.
+                    </p>
+                    <a href="/qa-board" class="text-teal-600 font-semibold hover:text-teal-700">
+                        Ask a Question <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Study Groups -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-user-friends text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Study Groups</h3>
+                    <p class="text-gray-600 mb-4">
+                        Join or create peer learning groups for collaborative study sessions and stronger connections.
+                    </p>
+                    <a href="/study-groups" class="text-purple-600 font-semibold hover:text-purple-700">
+                        Browse Groups <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Real-Time Availability -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Real-Time Availability</h3>
+                    <p class="text-gray-600 mb-4">
+                        See which tutors are available right now for drop-in or virtual sessions.
+                    </p>
+                    <a href="/search" class="text-green-600 font-semibold hover:text-green-700">
+                        Check Availability <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Campus Map -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-map text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Campus Map</h3>
+                    <p class="text-gray-600 mb-4">
+                        Visually locate tutoring centers and classrooms with our interactive campus navigation.
+                    </p>
+                    <a href="/campusmap" class="text-orange-600 font-semibold hover:text-orange-700">
+                        Explore Map <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Resources & Blog -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-book text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Resources & Blog</h3>
+                    <p class="text-gray-600 mb-4">
+                        Access study resources, resume templates, and helpful tutoring tips from experts.
+                    </p>
+                    <a href="/blog" class="text-pink-600 font-semibold hover:text-pink-700">
+                        Read Articles <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Reviews/Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">What Students Are Saying</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Real experiences from students who found success with Gator Aid
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Review 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Gator Aid helped me improve my calculus grade from a C to an A! The tutors are patient, knowledgeable, and really care about your success."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold">
+                            EM
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Emma Martinez</p>
+                            <p class="text-sm text-gray-500">Mathematics Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "The Q/A board is a game changer! I can get help anytime, even at 2am when I'm stuck on a coding problem. Highly recommend!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold">
+                            DL
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">David Lee</p>
+                            <p class="text-sm text-gray-500">Computer Science Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Finding a tutor that matches my learning style was so easy! The personalized matching system really works. I'm more confident in my studies now."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-bold">
+                            AP
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Aisha Patel</p>
+                            <p class="text-sm text-gray-500">Biology Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "The study groups feature helped me connect with classmates and we've been crushing our exams together. Great community!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">
+                            JT
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Jessica Taylor</p>
+                            <p class="text-sm text-gray-500">Chemistry Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star-half-alt text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Real-time availability is perfect for my busy schedule. I can see who's available and book a session instantly. So convenient!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+                            MW
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Marcus Williams</p>
+                            <p class="text-sm text-gray-500">Physics Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Best tutoring platform I've used! The campus map feature helped me find the tutoring center easily. Everything is so well integrated."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-pink-600 font-bold">
+                            LN
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Lily Nguyen</p>
+                            <p class="text-sm text-gray-500">English Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+        </div>
+    </section>

@@ -1,0 +1,81 @@
+<header class="page-header">
+    <div class="mx-auto max-w-6xl px-4 py-5">
+        <h1 class="page-title">CSC 648 – Fall 2025 – Team 15</h1>
+        <p class="page-subtitle">Vertical Prototype — Search & Results</p>
+    </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-4 py-5 space-y-5">
+
+    <!-- Search Bar -->
+    <section class="search-card">
+        <form id="searchForm" class="search-form">
+            
+            <!-- Category -->
+            <div class="search-field search-field--category">
+                <label for="category" class="input-label">Category</label>
+                <select id="category" name="category" class="category-select">
+                    <option value="">All (default)</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Business">Business</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Science">Science</option>
+                    <option value="Accounting">Accounting</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Statics">Statics</option>
+                    <option value="Circuits">Circuits</option>
+                    <option value="Drawing Fundamentals">Drawing Fundamentals</option>
+                </select>
+            </div>
+
+            <!-- Search Text -->
+            <div class="search-field search-field--text">
+                <label for="q" class="input-label">Search text</label>
+                <input 
+                    id="q" 
+                    name="q" 
+                    type="text" 
+                    placeholder="Search tutor name or bio..." 
+                    class="search-input"
+                />
+            </div>
+
+            <!-- Rating Filter -->
+            <div class="search-field search-field--rating">
+                <label for="rating" class="input-label">Min Rating</label>
+                <select id="rating" name="rating" class="category-select">
+                    <option value="">Any</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="4.5">4.5+ Stars</option>
+                    <option value="5">5 Stars</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <div class="search-field search-field--button">
+                <button id="searchBtn" type="submit" class="search-button">
+                    Search
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Results meta -->
+    <div class="results-meta">
+        <p id="resultsCount" class="results-count">Showing 0 results</p>
+        <button id="clearBtn" class="clear-filters-btn">Clear filters</button>
+    </div>
+
+    <!-- Results grid -->
+    <section id="resultsGrid" class="results-grid">
+        <!-- Cards injected here by JS -->
+    </section>
+
+</main>
+
+<link rel="stylesheet" href="/search.css">

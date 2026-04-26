@@ -1,0 +1,255 @@
+{{!-- Q&A Board Page --}}
+
+<!-- Hero Section -->
+<section class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gray-600 mb-6">
+            Q&A Board
+        </h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-10">
+            Ask questions and get rapid answers from tutors and peers. Help others by sharing your knowledge.
+        </p>
+        <a href="/qa-board-questions" class="bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition-all inline-block">
+            <i class="fas fa-plus mr-2"></i>Ask a Question
+        </a>
+    </div>
+</section>
+
+<!-- My Questions Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">My Questions</h2>
+            <p class="text-lg text-gray-600">Questions you've asked</p>
+        </div>
+
+        <div class="space-y-4" id="my-questions-container">
+            <!-- Questions will be loaded here -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="my-questions-empty" class="text-center py-12 bg-gray-50 rounded-xl" style="display: none;">
+            <i class="fas fa-question-circle text-gray-300 text-5xl mb-4"></i>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">No Questions Yet</h3>
+            <p class="text-gray-600 mb-6">You haven't asked any questions. Start by asking your first question!</p>
+            <a href="/qa-board-questions" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-all">
+                Ask a Question
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- All Questions Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">All Questions</h2>
+            <p class="text-lg text-gray-600">Browse and answer questions from the community</p>
+        </div>
+
+        <!-- Filter -->
+        <div class="mb-8">
+            <select id="subject-filter" class="px-6 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                <option value="all">All Subjects</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="Biology">Biology</option>
+                <option value="English">English</option>
+            </select>
+        </div>
+
+        <div class="space-y-4" id="all-questions-container">
+            <!-- Sample questions will be shown here -->
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">John Smith</p>
+                            <p class="text-sm text-gray-500">2 hours ago</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-semibold">
+                        Mathematics
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">How do I solve differential equations?</h3>
+                <p class="text-gray-600 mb-3">I'm struggling with solving first-order differential equations for MATH 226. Can someone explain the separation of variables method?</p>
+                <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                    <span class="font-semibold">Class:</span>
+                    <span>MATH 226</span>
+                </div>
+                <div class="flex items-center gap-4 text-sm">
+                    <button onclick="toggleAnswerForm(1)" class="text-indigo-600 hover:text-indigo-700 font-semibold">
+                        <i class="fas fa-reply mr-1"></i>Answer (2)
+                    </button>
+                    <span class="text-gray-500">
+                        <i class="fas fa-eye mr-1"></i>45 views
+                    </span>
+                </div>
+                <div id="answer-form-1" class="mt-4 hidden">
+                    <textarea class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" rows="3" placeholder="Write your answer..."></textarea>
+                    <button class="mt-2 bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-all">
+                        Post Answer
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Sarah Johnson</p>
+                            <p class="text-sm text-gray-500">5 hours ago</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold">
+                        Computer Science
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">What's the difference between SQL and NoSQL?</h3>
+                <p class="text-gray-600 mb-3">I'm working on my database project for CSC 675 and confused about when to use SQL vs NoSQL databases. Any guidance?</p>
+                <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                    <span class="font-semibold">Class:</span>
+                    <span>CSC 675</span>
+                </div>
+                <div class="flex items-center gap-4 text-sm">
+                    <button onclick="toggleAnswerForm(2)" class="text-indigo-600 hover:text-indigo-700 font-semibold">
+                        <i class="fas fa-reply mr-1"></i>Answer (5)
+                    </button>
+                    <span class="text-gray-500">
+                        <i class="fas fa-eye mr-1"></i>128 views
+                    </span>
+                </div>
+                <div id="answer-form-2" class="mt-4 hidden">
+                    <textarea class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" rows="3" placeholder="Write your answer..."></textarea>
+                    <button class="mt-2 bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-all">
+                        Post Answer
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-teal-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Mike Chen</p>
+                            <p class="text-sm text-gray-500">1 day ago</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-xs font-semibold">
+                        Chemistry
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Help with balancing chemical equations</h3>
+                <p class="text-gray-600 mb-3">Can someone explain the step-by-step process for balancing redox reactions in CHEM 115?</p>
+                <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                    <span class="font-semibold">Class:</span>
+                    <span>CHEM 115</span>
+                </div>
+                <div class="flex items-center gap-4 text-sm">
+                    <button onclick="toggleAnswerForm(3)" class="text-indigo-600 hover:text-indigo-700 font-semibold">
+                        <i class="fas fa-reply mr-1"></i>Answer (3)
+                    </button>
+                    <span class="text-gray-500">
+                        <i class="fas fa-eye mr-1"></i>67 views
+                    </span>
+                </div>
+                <div id="answer-form-3" class="mt-4 hidden">
+                    <textarea class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" rows="3" placeholder="Write your answer..."></textarea>
+                    <button class="mt-2 bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-all">
+                        Post Answer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+    function toggleAnswerForm(questionId) {
+        const form = document.getElementById(`answer-form-${questionId}`);
+        form.classList.toggle('hidden');
+    }
+
+    // Load user's questions from localStorage
+    function loadMyQuestions() {
+        const myQuestions = JSON.parse(localStorage.getItem('myQuestions') || '[]');
+        const container = document.getElementById('my-questions-container');
+        const emptyState = document.getElementById('my-questions-empty');
+        
+        if (myQuestions.length === 0) {
+            container.style.display = 'none';
+            emptyState.style.display = 'block';
+        } else {
+            container.style.display = 'block';
+            emptyState.style.display = 'none';
+            container.innerHTML = '';
+            
+            myQuestions.forEach(question => {
+                const questionCard = createQuestionCard(question, true);
+                container.innerHTML += questionCard;
+            });
+        }
+    }
+
+    function createQuestionCard(question, isOwn) {
+        const subjectColors = {
+            'Mathematics': 'bg-indigo-100 text-indigo-700',
+            'Computer Science': 'bg-purple-100 text-purple-700',
+            'Chemistry': 'bg-teal-100 text-teal-700',
+            'Physics': 'bg-orange-100 text-orange-700',
+            'Biology': 'bg-green-100 text-green-700',
+            'English': 'bg-pink-100 text-pink-700'
+        };
+        
+        const colorClass = subjectColors[question.subject] || 'bg-gray-100 text-gray-700';
+        
+        return `
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">You</p>
+                            <p class="text-sm text-gray-500">${question.timeAgo}</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 ${colorClass} rounded-full text-xs font-semibold">
+                        ${question.subject}
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">${question.title}</h3>
+                <p class="text-gray-600 mb-3">${question.description}</p>
+                <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                    <span class="font-semibold">Class:</span>
+                    <span>${question.class}</span>
+                </div>
+                <div class="flex items-center gap-4 text-sm">
+                    <span class="text-indigo-600 font-semibold">
+                        <i class="fas fa-reply mr-1"></i>0 Answers
+                    </span>
+                    <span class="text-gray-500">
+                        <i class="fas fa-eye mr-1"></i>0 views
+                    </span>
+                </div>
+            </div>
+        `;
+    }
+
+    // Load on page load
+    document.addEventListener('DOMContentLoaded', loadMyQuestions);
+</script>

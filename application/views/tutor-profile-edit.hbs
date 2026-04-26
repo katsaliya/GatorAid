@@ -1,0 +1,528 @@
+<!-- Header -->
+<div class="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 text-white py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="flex items-center justify-between">
+            <div>
+                {{#if isNewProfile}}
+                    <h1 class="text-4xl font-bold mb-2">Setup Your Tutor Profile ✨</h1>
+                    <p class="text-slate-300">Complete your profile to start accepting students</p>
+                {{else}}
+                    <h1 class="text-4xl font-bold mb-2">Edit Your Profile</h1>
+                    <p class="text-slate-300">Update your information to attract more students</p>
+                {{/if}}
+            </div>
+            {{#if isNewProfile}}
+                <div class="text-sm text-slate-300">Step 2 of 2</div>
+            {{else}}
+                <button onclick="window.history.back()" class="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-xl font-semibold transition">
+                    ← Back to Dashboard
+                </button>
+            {{/if}}
+        </div>
+    </div>
+</div>
+
+<!-- Main Form -->
+<div class="max-w-4xl mx-auto px-4 py-12">
+    
+    <!-- Preview What Students See -->
+    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 mb-8">
+        <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl">👁️</span>
+            <h2 class="text-xl font-bold text-slate-900">Students will see this</h2>
+        </div>
+        <p class="text-slate-600">This is how your profile appears to students searching for tutors. Make it compelling!</p>
+    </div>
+
+    <form id="profileForm" class="space-y-8">
+
+        <!-- Profile Photo Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">📸 Profile Photo</h3>
+            
+            <div class="flex items-start gap-8">
+                <div class="flex-shrink-0">
+                    <div id="photoPreview" class="w-40 h-40 bg-gray-200 rounded-2xl overflow-hidden border-4 border-gray-300 flex items-center justify-center">
+                        <span class="text-6xl">👤</span>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Upload Photo</label>
+                    <input type="file" id="profilePhoto" accept="image/*" onchange="previewPhoto(event)" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition">
+                    <p class="text-sm text-slate-500 mt-2">Recommended: Square image, at least 400x400px</p>
+                    <button type="button" onclick="removePhoto()" class="mt-3 text-sm text-red-600 font-semibold hover:text-red-700">
+                        Remove Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basic Information -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">📝 Basic Information</h3>
+            
+            <div class="space-y-6">
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Full Name *</label>
+                    <input type="text" id="fullName" required class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                </div>
+
+                <!-- Title/Credentials -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Title/Credentials</label>
+                    <input type="text" id="title" placeholder="e.g., PhD in Computer Science, Master's in Mathematics" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                    <p class="text-sm text-slate-500 mt-1">This appears below your name</p>
+                </div>
+
+                <!-- University/Institution -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">University/Institution</label>
+                    <input type="text" id="university" placeholder="e.g., Stanford University" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                </div>
+
+                <!-- Bio -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Bio *</label>
+                    <textarea id="bio" rows="6" required placeholder="Tell students about your teaching experience, expertise, and approach..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900 resize-none"></textarea>
+                    <p class="text-sm text-slate-500 mt-1">300-500 characters recommended</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects & Expertise -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">📚 Subjects & Expertise</h3>
+            
+            <div class="space-y-6">
+                <!-- Major Subject -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Primary Subject *</label>
+                    <select id="primarySubject" required class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900 bg-white">
+                        <option value="">Select...</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Business">Business</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Chemistry">Chemistry</option>
+                    </select>
+                </div>
+
+                <!-- Additional Subjects -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Additional Subjects</label>
+                    <div id="subjectTags" class="flex flex-wrap gap-2 mb-3">
+                        <!-- Subjects will be populated here -->
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="newSubject" class="flex-1 px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900 bg-white">
+                      <option value="">Select subject to add...</option>
+                        </select>
+                        <button type="button" onclick="addSubject()" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+                            Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">📅 Availability</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">General Availability</label>
+                    <input type="text" id="availability" placeholder="e.g., Mon-Fri, 2-8 PM or Weekends only" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                    <p class="text-sm text-slate-500 mt-1">Students will see this on your profile</p>
+                </div>
+
+                <!-- Session Formats -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-3">Session Formats Offered</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="formatVirtual" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500">
+                            <span class="text-slate-700">💻 Virtual (Zoom/Google Meet)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="formatInPerson" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500">
+                            <span class="text-slate-700">🏫 In-Person (SFSU Campus)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact & Security -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+            <h3 class="text-2xl font-bold text-slate-900 mb-6">📧 Contact & Security</h3>
+            
+            <div class="space-y-6">
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Email *</label>
+                    <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                    <p class="text-sm text-slate-500 mt-1">Used for login and visible to students after booking</p>
+                </div>
+
+                <!-- Password (for new profiles or password change) -->
+                <div id="passwordSection">
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Password *</label>
+                    <input type="password" id="password" required class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                    <p class="text-sm text-slate-500 mt-1">Use a strong password with at least 8 characters</p>
+                </div>
+
+                <!-- Location -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Location</label>
+                    <input type="text" id="location" placeholder="e.g., San Francisco, CA" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition text-slate-900">
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4 pt-4">
+            {{#if isNewProfile}}
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-lg font-bold py-4 rounded-xl shadow-lg transition-all transform hover:scale-[1.02]">
+                    💾 Complete Profile & Start Tutoring →
+                </button>
+            {{else}}
+                <button type="button" onclick="window.history.back()" class="flex-1 px-6 py-4 border-2 border-slate-300 text-slate-700 rounded-xl hover:bg-slate-50 transition font-bold text-lg">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-[2] bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-lg font-bold py-4 rounded-xl shadow-lg transition-all transform hover:scale-[1.02]">
+                    💾 Save Changes
+                </button>
+            {{/if}}
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+// Track if this is editing existing profile
+let isEditingExistingProfile = false;
+let existingPassword = null;
+
+// Load profile data when page opens
+window.onload = async function() {
+      await loadSubjects(); 
+    loadProfileData();
+    
+};
+// Load subjects from API for dropdown
+async function loadSubjects() {
+    try {
+        const response = await fetch('/api/subjects');
+        const data = await response.json();
+        
+        const primarySelect = document.getElementById('primarySubject');
+        const additionalSelect = document.getElementById('newSubject');
+        
+        primarySelect.innerHTML = '<option value="">Select...</option>';
+        additionalSelect.innerHTML = '<option value="">Select subject to add...</option>';
+        
+        data.subjects.forEach(subject => {
+            // Primary dropdown
+            const opt1 = document.createElement('option');
+            opt1.value = subject.subjectId;
+            opt1.textContent = subject.subjectName;
+            primarySelect.appendChild(opt1);
+            
+            // Additional subjects dropdown
+            const opt2 = document.createElement('option');
+            opt2.value = subject.subjectId;
+            opt2.textContent = subject.subjectName;
+            additionalSelect.appendChild(opt2);
+        });
+    } catch (error) {
+        console.log('Could not load subjects:', error);
+    }
+}
+async function loadProfileData() {
+    try {
+        const response = await fetch('/api/tutors/profile/me');
+        
+        if (response.ok) {
+            const profile = await response.json();
+            console.log('Loaded profile from API:', profile);
+            
+            isEditingExistingProfile = true;
+            
+            document.getElementById('fullName').value = profile.fullName || '';
+            document.getElementById('bio').value = profile.bio || '';
+            // Set primary subject by matching name to ID
+            const selectEl = document.getElementById('primarySubject');
+            const options = selectEl.querySelectorAll('option');
+            options.forEach(opt => {
+            if (opt.textContent === profile.primarySubject) {
+                selectEl.value = opt.value;
+            }
+        });
+            document.getElementById('availability').value = profile.availability || '';
+            document.getElementById('email').value = profile.email || '';
+            
+            // Make password optional for editing
+            document.getElementById('password').required = false;
+            document.getElementById('password').placeholder = 'Leave blank to keep current password';
+            if (profile.photoUrl) {
+                document.getElementById('photoPreview').innerHTML = `
+                <img src="/${profile.photoUrl}" class="w-full h-full object-cover" alt="Profile photo">
+                `;
+            }
+            // Load subjects if available
+            // Load subjects if available
+if (profile.subjects && profile.subjects.length > 0) {
+    document.getElementById('subjectTags').innerHTML = '';
+    const additionalSelect = document.getElementById('newSubject');
+    
+    profile.subjects.forEach(subjectName => {
+        // Find the ID from the dropdown options
+        const options = additionalSelect.querySelectorAll('option');
+        let subjectId = null;
+        options.forEach(opt => {
+            if (opt.textContent === subjectName) {
+                subjectId = opt.value;
+            }
+        });
+        addSubjectTag(subjectName, subjectId);
+    });
+}
+        } else if (response.status === 401) {
+            alert('Please login first');
+            window.location.href = '/login';
+        } else {
+            console.log('No existing profile, starting fresh');
+        }
+    } catch (error) {
+        console.log('Could not load profile:', error);
+    }
+}
+
+// Photo preview
+let currentPhotoUrl = null;
+
+function previewPhoto(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            currentPhotoUrl = e.target.result;
+            document.getElementById('photoPreview').innerHTML = `
+                <img src="${currentPhotoUrl}" class="w-full h-full object-cover" alt="Profile photo">
+            `;
+            showNotification('Photo uploaded successfully!', 'success');
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function removePhoto() {
+    currentPhotoUrl = null;
+    document.getElementById('photoPreview').innerHTML = '<span class="text-6xl">👤</span>';
+    document.getElementById('profilePhoto').value = '';
+    showNotification('Photo removed', 'info');
+}
+
+// Subject management
+function addSubjectTag(subjectName, subjectId) {
+    const tag = document.createElement('span');
+    tag.className = 'subject-tag bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2';
+    tag.dataset.id = subjectId;  // Store ID
+    tag.innerHTML = `
+        ${subjectName}
+        <button type="button" onclick="removeSubject(this)" class="text-blue-500 hover:text-blue-700">×</button>
+    `;
+    document.getElementById('subjectTags').appendChild(tag);
+}
+function addSubject() {
+    const select = document.getElementById('newSubject');
+    const subjectId = select.value;
+    const subjectName = select.options[select.selectedIndex].text;
+    
+    if (subjectId) {
+        addSubjectTag(subjectName, subjectId);
+        select.value = '';  // Reset dropdown
+        showNotification(`Added "${subjectName}"`, 'success');
+    }
+}
+
+// Allow Enter key to add subject
+document.getElementById('newSubject')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        addSubject();
+    }
+});
+
+function removeSubject(button) {
+    button.parentElement.remove();
+    showNotification('Subject removed', 'info');
+}
+
+// Save tutor to users array (CRITICAL FUNCTION)
+function saveToUsersArray(profileData, password) {
+    // Get or create users array
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    
+    // Create user object
+    const userData = {
+        email: profileData.email.toLowerCase(),
+        password: password,
+        role: 'tutor',
+        name: profileData.fullName,
+        createdAt: new Date().toISOString()
+    };
+    
+    // Check if user already exists
+    const existingUserIndex = users.findIndex(u => u.email.toLowerCase() === profileData.email.toLowerCase());
+    
+    if (existingUserIndex >= 0) {
+        // Update existing user
+        users[existingUserIndex] = userData;
+        console.log('✅ Updated user in users array');
+    } else {
+        // Add new user
+        users.push(userData);
+        console.log('✅ Added new user to users array');
+    }
+    
+    // Save back to localStorage
+    localStorage.setItem('users', JSON.stringify(users));
+    console.log('Total users:', users.length);
+    
+    return true;
+}
+
+// Save tutor to search list
+function saveTutorToSearchList(profileData) {
+    // Get existing tutors array or create new one
+    let tutors = JSON.parse(localStorage.getItem('localTutors') || '[]');
+    
+    // Create tutor object in search-compatible format
+    const tutorForSearch = {
+        tutorId: profileData.email,
+        id: profileData.email,
+        name: profileData.fullName,
+        tutorName: profileData.fullName,
+        bio: profileData.bio,
+        major: profileData.primarySubject,
+        university: profileData.university || 'SFSU',
+        title: profileData.title || profileData.primarySubject,
+        profileImage: profileData.photoUrl,
+        profile_picture: profileData.photoUrl,
+        photoUrl: profileData.photoUrl,
+        ratingAverage: 5.0,
+        totalReviews: 0,
+        rate: 45,
+        email: profileData.email,
+        availability: profileData.availability,
+        subjects: profileData.subjects || [],
+        formatVirtual: profileData.formatVirtual,
+        formatInPerson: profileData.formatInPerson,
+        location: profileData.location
+    };
+    
+    // Check if tutor already exists (by email)
+    const existingIndex = tutors.findIndex(t => t.email === profileData.email);
+    
+    if (existingIndex >= 0) {
+        // Update existing tutor
+        tutors[existingIndex] = tutorForSearch;
+        console.log('✅ Updated tutor in search list');
+    } else {
+        // Add new tutor
+        tutors.push(tutorForSearch);
+        console.log('✅ Added new tutor to search list');
+    }
+    
+    // Save back to localStorage
+    localStorage.setItem('localTutors', JSON.stringify(tutors));
+    console.log('Total tutors in search:', tutors.length);
+}
+
+document.getElementById('profileForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Collect all subjects
+    const subjects = Array.from(document.querySelectorAll('.subject-tag')).map(tag => {
+    return parseInt(tag.dataset.id);
+    }).filter(id => !isNaN(id));
+    
+    // Collect form data
+    const formData = {
+        fullName: document.getElementById('fullName').value,
+        bio: document.getElementById('bio').value,
+        primarySubject: document.getElementById('primarySubject').value,
+        availability: document.getElementById('availability').value,
+        subjects: subjects
+    };
+    
+    console.log('Saving profile:', formData);
+    
+    try {
+        const response = await fetch('/api/tutors/profile/me', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification('✅ Profile saved successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '/tutor-dashboard';
+            }, 1500);
+        } else {
+            alert('❌ Error: ' + (data.error || 'Could not save profile'));
+        }
+    } catch (error) {
+        console.error('Save error:', error);
+        alert('❌ Could not save profile. Please try again.');
+    }
+});
+// Notification system
+function showNotification(message, type = 'info') {
+    const colors = {
+        success: 'bg-green-500',
+        info: 'bg-blue-500',
+        warning: 'bg-yellow-500',
+        error: 'bg-red-500'
+    };
+    
+    const notification = document.createElement('div');
+    notification.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-xl shadow-xl z-50 animate-slide-in`;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(400px)';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+</script>
+
+<style>
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(400px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+    transition: all 0.3s ease-out;
+}
+</style>
